@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-
+import service1 from "../images/service-1.mp4";
+import image from "../images/ser1.jpg";
 // Animation variants
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -57,6 +58,57 @@ const fadeInUp = {
   }
 };
 
+const translations = {
+  en: {
+    heroTitle: "Digital Experiences That Convert",
+    heroDesc: "Crafting stunning, high-performance websites that drive results for your freelance business or creative portfolio",
+    sectionTitle: "Web Design & Development",
+    mainTitle: "Modern Websites That Convert",
+    mainDesc: "We create visually stunning, high-performance websites tailored for freelancers, agencies, and creative professionals. Our approach blends beautiful design, robust development, and strategic thinking to deliver results that help your business grow online.",
+    features: [
+      "Responsive, mobile-first layouts",
+      "Fast, secure, and SEO-optimized",
+      "Custom solutions for every client"
+    ],
+    getStarted: "Get Started",
+    servicesTitle: "Our Services",
+    fullSpectrum: "Full-Spectrum Web Solutions",
+    servicesDesc: "From concept to launch, we provide comprehensive web design and development services tailored to your unique needs"
+  },
+  ar: {
+    heroTitle: "تجارب رقمية تحقق النتائج",
+    heroDesc: "نصمم مواقع مذهلة وعالية الأداء تحقق نتائج لعملك الحر أو محفظتك الإبداعية",
+    sectionTitle: "تصميم وتطوير المواقع",
+    mainTitle: "مواقع حديثة تحقق التحويل",
+    mainDesc: "ننشئ مواقع جذابة وعالية الأداء مصممة للمستقلين والوكالات والمحترفين المبدعين. نهجنا يمزج بين التصميم الجميل والتطوير القوي والتفكير الاستراتيجي لتحقيق نتائج تساعد عملك على النمو عبر الإنترنت.",
+    features: [
+      "تصاميم متجاوبة أولاً للجوال",
+      "سريعة وآمنة ومحسنة للسيو",
+      "حلول مخصصة لكل عميل"
+    ],
+    getStarted: "ابدأ الآن",
+    servicesTitle: "خدماتنا",
+    fullSpectrum: "حلول ويب شاملة",
+    servicesDesc: "من الفكرة إلى الإطلاق، نقدم خدمات تصميم وتطوير مواقع شاملة تلبي احتياجاتك الفريدة"
+  },
+  he: {
+    heroTitle: "חוויות דיגיטליות שממירות",
+    heroDesc: "יוצרים אתרים מרהיבים וביצועים גבוהים שמביאים תוצאות לעסק העצמאי או תיק העבודות שלך",
+    sectionTitle: "עיצוב ופיתוח אתרים",
+    mainTitle: "אתרים מודרניים שממירים",
+  mainDesc: "אנחנו יוצרים אתרים מרהיבים וביצועים גבוהים המותאמים לפרילנסרים, סוכנויות ומקצוענים יצירתיים. הגישה שלנו משלבת עיצוב יפה, פיתוח חזק וחשיבה אסטרטגית כדי להביא תוצאות ולצמוח אונליין.",
+    features: [
+      "עיצוב רספונסיבי, מובייל תחילה",
+      "מהיר, מאובטח ומותאם SEO",
+      "פתרונות מותאמים אישית לכל לקוח"
+    ],
+    getStarted: "התחל עכשיו",
+    servicesTitle: "השירותים שלנו",
+    fullSpectrum: "פתרונות ווב מקצה לקצה",
+    servicesDesc: "מהרעיון ועד ההשקה, אנו מספקים שירותי עיצוב ופיתוח אתרים מקיפים המותאמים לצרכים שלך"
+  }
+};
+
 const WebDesignPage = () => {
   const [language, setLanguage] = useState('en');
   const navigate = useNavigate();
@@ -76,6 +128,8 @@ const WebDesignPage = () => {
     };
   }, []);
 
+  const t = translations[language];
+
   return (
     <div className="w-full min-h-screen bg-white dark:bg-black">
 
@@ -84,15 +138,11 @@ const WebDesignPage = () => {
         {/* Background Video */}
         <video
           className="absolute inset-0 w-full h-full object-cover z-0"
+          src={service1}
           autoPlay
           loop
           muted
-          playsInline
-        >
-          <source src="/videos/web-design-hero.mp4" type="video/mp4" />
-          {/* Fallback image if video doesn't load */}
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-900 to-black"></div>
-        </video>
+        />
 
         {/* Animated Overlay */}
         <motion.div
@@ -138,19 +188,11 @@ const WebDesignPage = () => {
             variants={containerVariants}
             className="max-w-6xl"
           >
-            <motion.div
-              variants={itemVariants}
-              className="inline-flex items-center px-6 py-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-8"
-            >
-              <span className="w-3 h-3 bg-blue-500 rounded-full mr-3 animate-pulse"></span>
-              <span className="text-white font-medium text-lg">Web Design & Development</span>
-            </motion.div>
-
             <motion.h1
               variants={itemVariants}
               className="text-6xl md:text-8xl font-extrabold text-white mb-6 leading-tight"
             >
-              Digital
+              {t.heroTitle}
               <motion.span
                 className="block bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent"
                 animate={{
@@ -174,50 +216,19 @@ const WebDesignPage = () => {
               variants={itemVariants}
               className="text-xl md:text-2xl text-blue-100 mb-12 max-w-3xl mx-auto leading-relaxed"
             >
-              Crafting stunning, high-performance websites that drive results for your freelance business or creative portfolio
+              {t.heroDesc}
             </motion.p>
 
             <motion.div
               variants={itemVariants}
               className="flex flex-wrap gap-6 justify-center"
             >
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-10 py-4 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-all duration-300 font-bold text-lg shadow-2xl shadow-blue-600/30"
-                onClick={() => navigate("/contact")}
-              >
-                Start Your Project
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-10 py-4 border-2 border-white text-white rounded-xl hover:bg-white/10 transition-all duration-300 font-bold text-lg backdrop-blur-sm"
-                onClick={() => document.getElementById('services').scrollIntoView({ behavior: 'smooth' })}
-              >
-                View Our Work
-              </motion.button>
+              {/* ...add hero buttons if needed... */}
             </motion.div>
           </motion.div>
         </div>
 
-        {/* Scroll Indicator */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
-          animate={{ y: [0, 15, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          <div className="flex flex-col items-center">
-            <span className="text-white text-sm mb-2">Scroll to Explore</span>
-            <div className="w-6 h-10 border-2 border-white rounded-full flex justify-center">
-              <motion.div
-                className="w-1 h-3 bg-white rounded-full mt-2"
-                animate={{ y: [0, 16, 0] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-            </div>
-          </div>
-        </motion.div>
+        
       </section>
       {/* Section: Image Left, Content Right for Web Design & Development */}
       <section className="py-20 bg-gray-50 dark:bg-gray-900">
@@ -226,8 +237,8 @@ const WebDesignPage = () => {
             {/* Left Side: Image */}
             <div className="w-full flex justify-center">
               <img
-                src="/images/web-design-showcase.jpg"
-                alt="Web Design & Development"
+                src={image}
+                alt={t.sectionTitle}
                 className="rounded-3xl shadow-2xl w-full max-w-md object-cover border-4 border-blue-100 dark:border-blue-900"
                 style={{ minHeight: '320px', background: '#e0e7ff' }}
               />
@@ -236,41 +247,30 @@ const WebDesignPage = () => {
             <div className="w-full">
               <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6">
                 <span className="w-2 h-2 bg-blue-500 rounded-full mr-2 animate-pulse"></span>
-                <span className="text-blue-700 dark:text-blue-300 font-medium">Web Design & Development</span>
+                <span className="text-blue-700 dark:text-blue-300 font-medium">{t.sectionTitle}</span>
               </div>
               <h2 className="text-3xl lg:text-5xl font-bold text-black dark:text-white mb-6">
-                Modern Websites That Convert
+                {t.mainTitle}
               </h2>
               <p className="text-lg text-gray-600 dark:text-gray-300 mb-6 max-w-xl">
-                We create visually stunning, high-performance websites tailored for freelancers, agencies, and creative professionals. Our approach blends beautiful design, robust development, and strategic thinking to deliver results that help your business grow online.
+                {t.mainDesc}
               </p>
               <ul className="space-y-4 mb-8">
-                <li className="flex items-center text-gray-700 dark:text-gray-300">
-                  <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                  Responsive, mobile-first layouts
-                </li>
-                <li className="flex items-center text-gray-700 dark:text-gray-300">
-                  <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                  Fast, secure, and SEO-optimized
-                </li>
-                <li className="flex items-center text-gray-700 dark:text-gray-300">
-                  <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
-                  Custom solutions for every client
-                </li>
+                {t.features.map((feature, idx) => (
+                  <li key={idx} className="flex items-center text-gray-700 dark:text-gray-300">
+                    <span className="w-2 h-2 bg-blue-500 rounded-full mr-3"></span>
+                    {feature}
+                  </li>
+                ))}
               </ul>
               <div className="flex gap-4">
                 <button
                   className="px-8 py-3 bg-blue-600 text-white rounded-xl font-bold shadow-lg hover:bg-blue-700 transition-all duration-300"
                   onClick={() => navigate('/contact')}
                 >
-                  Get Started
+                  {t.getStarted}
                 </button>
-                <button
-                  className="px-8 py-3 border-2 border-blue-600 text-blue-600 rounded-xl font-bold hover:bg-blue-50 transition-all duration-300"
-                  onClick={() => navigate('/portfolio')}
-                >
-                  See Portfolio
-                </button>
+                
               </div>
             </div>
           </div>
@@ -291,13 +291,13 @@ const WebDesignPage = () => {
             >
               <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6">
                 <span className="w-2 h-2 bg-blue-500 rounded-full mr-2 animate-pulse"></span>
-                <span className="text-blue-700 dark:text-blue-300 font-medium">Our Services</span>
+                <span className="text-blue-700 dark:text-blue-300 font-medium">{t.servicesTitle}</span>
               </div>
               <h2 className="text-4xl lg:text-6xl font-bold text-black dark:text-white mb-6">
-                Full-Spectrum <span className="text-blue-600 dark:text-blue-400">Web Solutions</span>
+                {t.fullSpectrum}
               </h2>
               <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                From concept to launch, we provide comprehensive web design and development services tailored to your unique needs
+                {t.servicesDesc}
               </p>
             </motion.div>
 
@@ -674,14 +674,7 @@ const WebDesignPage = () => {
                 >
                   Start Your Project
                 </motion.button>
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-12 py-4 border-2 border-white text-white hover:bg-white/10 font-bold rounded-xl transition-all duration-300 text-lg backdrop-blur-sm"
-                  onClick={() => navigate("/portfolio")}
-                >
-                  View Portfolio
-                </motion.button>
+                
               </motion.div>
 
               {/* Additional Info */}

@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from "framer-motion";
-import video from "../images/law-hero.mp4";
+import video from "../images/service-5.mp4";
 import { useNavigate } from "react-router-dom";
-import image1 from "../images/service1.jpg"
-import image2 from "../images/service4.jpg"
-import image3 from "../images/service5.jpg"
-
+import image1 from "../images/ser1.jpg"
+import image2 from "../images/ser3.jpg"
+import image3 from "../images/ser4.jpg"
+import image4 from "../images/about-2.jpg"
+import ser3 from "../images/ser2.jpg"
 // Animation variants
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -380,6 +381,69 @@ const translations = {
   }
 };
 
+const toolboxTranslations = {
+  en: {
+    sectionTitle: "Creative Toolbox & Productivity Stack",
+    categories: [
+      {
+        title: "Productivity Tools",
+        description: "I use these tools to manage projects, collaborate with clients, and keep my workflow organized and efficient.",
+        tools: ["Notion", "Trello", "Slack", "Google Workspace"]
+      },
+      {
+        title: "Design & Development Utilities",
+        description: "My favorite utilities for speeding up design, coding, and deployment—helping me deliver quality work faster.",
+        tools: ["Figma Plugins", "VS Code Extensions", "GitHub Actions", "Chrome DevTools"]
+      },
+      {
+        title: "Learning & Inspiration",
+        description: "Continuous learning is key—here are my go-to resources for staying sharp and inspired.",
+        tools: ["YouTube Channels", "Online Courses", "Podcasts", "Design Blogs"]
+      }
+    ]
+  },
+  ar: {
+    sectionTitle: "صندوق الأدوات الإبداعي وحزمة الإنتاجية",
+    categories: [
+      {
+        title: "أدوات الإنتاجية",
+        description: "أستخدم هذه الأدوات لإدارة المشاريع والتعاون مع العملاء وتنظيم سير العمل بكفاءة.",
+        tools: ["نوشن", "تريلو", "سلاك", "جوجل ورك سبيس"]
+      },
+      {
+        title: "أدوات التصميم والتطوير",
+        description: "أفضل الأدوات لتسريع التصميم والبرمجة والنشر—لأعمال عالية الجودة بسرعة.",
+        tools: ["إضافات فيجما", "إضافات VS Code", "إجراءات GitHub", "أدوات مطوري كروم"]
+      },
+      {
+        title: "التعلم والإلهام",
+        description: "التعلم المستمر هو الأساس—هذه مواردي للبقاء مبدعًا ومطلعًا.",
+        tools: ["قنوات يوتيوب", "دورات عبر الإنترنت", "بودكاست", "مدونات التصميم"]
+      }
+    ]
+  },
+  he: {
+    sectionTitle: "ארגז כלים יצירתי וסטאק פרודוקטיביות",
+    categories: [
+      {
+        title: "כלי פרודוקטיביות",
+        description: "אני משתמש בכלים אלו לניהול פרויקטים, שיתוף פעולה עם לקוחות וארגון יעיל של העבודה.",
+        tools: ["Notion", "Trello", "Slack", "Google Workspace"]
+      },
+      {
+        title: "כלי עיצוב ופיתוח",
+        description: "הכלים המועדפים שלי להאצת עיצוב, קידוד והפצה—לעבודה איכותית ומהירה.",
+        tools: ["תוספי Figma", "הרחבות VS Code", "GitHub Actions", "כלי פיתוח כרום"]
+      },
+      {
+        title: "למידה והשראה",
+        description: "למידה מתמשכת היא המפתח—אלו המשאבים שלי להישאר חד ומעורר השראה.",
+        tools: ["ערוצי יוטיוב", "קורסים אונליין", "פודקאסטים", "בלוגי עיצוב"]
+      }
+    ]
+  }
+};
+
 const Blog = () => {
   // State for dark mode toggle
   const [darkMode, setDarkMode] = useState(false);
@@ -402,7 +466,7 @@ const Blog = () => {
       id: 1,
       title: t.articlesData[0].title,
       description: t.articlesData[0].description,
-      image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+      image: image3,
       path: "/article/ip-rights"
     },
     {
@@ -416,7 +480,7 @@ const Blog = () => {
       id: 3,
       title: t.articlesData[2].title,
       description: t.articlesData[2].description,
-      image: "https://images.unsplash.com/photo-1589391886645-d51941baf7fb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+      image: image4,
       path: "/article/supreme-court"
     }
   ];
@@ -459,7 +523,7 @@ const Blog = () => {
       title: t.events[0].title,
       date: t.events[0].date,
       location: t.events[0].location,
-      image: "https://images.unsplash.com/photo-1589391886645-d51941baf7fb?auto=format&fit=crop&w=600&q=80",
+      image: ser3,
       category: t.events[0].category
     },
     {
@@ -526,6 +590,8 @@ const Blog = () => {
     }
   };
 
+  const toolbox = toolboxTranslations[language];
+
   return (
     <div className="w-full min-h-screen bg-white dark:bg-black">
       {/* Hero Section */}
@@ -591,22 +657,7 @@ const Blog = () => {
               variants={itemVariants}
               className="flex gap-4 justify-center flex-wrap"
             >
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-semibold shadow-lg"
-                onClick={() => handleNavigation("/contact")}
-              >
-                Start Your Project
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 border-2 border-white text-white rounded-lg hover:bg-white/10 transition-colors font-semibold backdrop-blur-sm"
-                onClick={() => document.getElementById('articles').scrollIntoView({ behavior: 'smooth' })}
-              >
-                Explore Articles
-              </motion.button>
+             
             </motion.div>
           </motion.div>
         </div>
@@ -974,7 +1025,7 @@ const Blog = () => {
               variants={fadeInUp}
               className="text-4xl font-bold text-center mb-4 text-black dark:text-white"
             >
-              Creative Toolbox & Productivity Stack
+              {toolbox.sectionTitle}
             </motion.h2>
             <motion.div 
               variants={fadeInUp}
@@ -982,23 +1033,7 @@ const Blog = () => {
             />
             
             <div className="space-y-8">
-              {[
-                {
-                  title: "Productivity Tools",
-                  description: "I use these tools to manage projects, collaborate with clients, and keep my workflow organized and efficient.",
-                  tools: ["Notion", "Trello", "Slack", "Google Workspace"]
-                },
-                {
-                  title: "Design & Development Utilities",
-                  description: "My favorite utilities for speeding up design, coding, and deployment—helping me deliver quality work faster.",
-                  tools: ["Figma Plugins", "VS Code Extensions", "GitHub Actions", "Chrome DevTools"]
-                },
-                {
-                  title: "Learning & Inspiration",
-                  description: "Continuous learning is key—here are my go-to resources for staying sharp and inspired.",
-                  tools: ["YouTube Channels", "Online Courses", "Podcasts", "Design Blogs"]
-                }
-              ].map((category, index) => (
+              {toolbox.categories.map((category, index) => (
                 <motion.div
                   key={index}
                   variants={cardVariants}

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-
+import video from "../images/service-2.mp4"
+import image from "../images/ser1.jpg"
 // Animation variants
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -75,14 +76,17 @@ const UIDesignPage = () => {
 
   return (
     <div className="w-full min-h-screen bg-white dark:bg-black">
-      {/* Section 1: Hero with Background Image for UI/UX Design */}
+      {/* Section 1: Hero with Background Video for UI/UX Design */}
       <section className="relative w-screen h-screen m-0 p-0 overflow-hidden">
-        {/* Background Image */}
-        <img
-          src="/images/uiux-hero.jpg"
-          alt="UI/UX Design Hero"
+        {/* Background Video */}
+        <video
           className="absolute inset-0 w-full h-full object-cover z-0"
           style={{ filter: 'brightness(0.7)' }}
+          src={video}
+          autoPlay
+          loop
+          muted
+          playsInline
         />
         {/* Animated Overlay */}
         <motion.div
@@ -110,13 +114,7 @@ const UIDesignPage = () => {
             variants={containerVariants}
             className="max-w-6xl"
           >
-            <motion.div
-              variants={itemVariants}
-              className="inline-flex items-center px-6 py-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-8"
-            >
-              <span className="w-3 h-3 bg-blue-500 rounded-full mr-3 animate-pulse"></span>
-              <span className="text-white font-medium text-lg">UI/UX Design</span>
-            </motion.div>
+            
             <motion.h1
               variants={itemVariants}
               className="text-6xl md:text-8xl font-extrabold text-white mb-6 leading-tight"
@@ -142,42 +140,11 @@ const UIDesignPage = () => {
               variants={itemVariants}
               className="flex flex-wrap gap-6 justify-center"
             >
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-10 py-4 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-all duration-300 font-bold text-lg shadow-2xl shadow-blue-600/30"
-                onClick={() => navigate("/contact")}
-              >
-                Start Your UI/UX Project
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-10 py-4 border-2 border-white text-white rounded-xl hover:bg-white/10 transition-all duration-300 font-bold text-lg backdrop-blur-sm"
-                onClick={() => document.getElementById('services').scrollIntoView({ behavior: 'smooth' })}
-              >
-                View Our Work
-              </motion.button>
+             
             </motion.div>
           </motion.div>
         </div>
-        {/* Scroll Indicator */}
-        <motion.div
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20"
-          animate={{ y: [0, 15, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          <div className="flex flex-col items-center">
-            <span className="text-white text-sm mb-2">Scroll to Explore</span>
-            <div className="w-6 h-10 border-2 border-white rounded-full flex justify-center">
-              <motion.div
-                className="w-1 h-3 bg-white rounded-full mt-2"
-                animate={{ y: [0, 16, 0] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-            </div>
-          </div>
-        </motion.div>
+       
       </section>
       {/* Section: Image Left, Content Right for UI/UX Design */}
       <section className="py-20 bg-gray-50 dark:bg-gray-900">
@@ -186,7 +153,7 @@ const UIDesignPage = () => {
             {/* Left Side: Image */}
             <div className="w-full flex justify-center">
               <img
-                src="/images/uiux-showcase.jpg"
+                src={image}
                 alt="UI/UX Design Showcase"
                 className="rounded-3xl shadow-2xl w-full max-w-md object-cover border-4 border-blue-100 dark:border-blue-900"
                 style={{ minHeight: '320px', background: '#e0e7ff' }}
@@ -225,12 +192,7 @@ const UIDesignPage = () => {
                 >
                   Get Started
                 </button>
-                <button
-                  className="px-8 py-3 border-2 border-blue-600 text-blue-600 rounded-xl font-bold hover:bg-blue-50 transition-all duration-300"
-                  onClick={() => navigate('/portfolio')}
-                >
-                  See Portfolio
-                </button>
+                
               </div>
             </div>
           </div>
@@ -606,14 +568,7 @@ const UIDesignPage = () => {
                 >
                   Start Your UI/UX Project
                 </motion.button>
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-12 py-4 border-2 border-white text-white hover:bg-white/10 font-bold rounded-xl transition-all duration-300 text-lg backdrop-blur-sm"
-                  onClick={() => navigate("/portfolio")}
-                >
-                  View Portfolio
-                </motion.button>
+                
               </motion.div>
               {/* Additional Info */}
               <motion.div

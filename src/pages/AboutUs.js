@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import about1 from '../images/about-1.jpg';
 import about2 from '../images/about-2.jpg';
-import videohero from "../images/ai-demo.mp4"; // Changed to portfolio theme
+import videohero from "../images/service-3.mp4"; // Changed to portfolio theme
 import team1 from '../images/team1.jpg';
 import team2 from '../images/team2.jpg';
 import team3 from '../images/team3.jpg';
@@ -350,7 +350,12 @@ function AboutUs() {
   return (
     <div className="min-h-screen bg-white text-black dark:bg-black dark:text-white">
       {/* Hero Section */}
-      <section className="relative w-screen h-screen m-0 p-0">
+      <motion.section
+        className="relative w-screen h-screen m-0 p-0"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+      >
         {/* Background Video */}
         <video
           className="absolute inset-0 w-full h-full object-cover z-0"
@@ -362,13 +367,29 @@ function AboutUs() {
         />
         {/* Overlay and Tagline */}
         <div className="absolute inset-0 bg-black/60 flex flex-col justify-center items-center text-center z-10 px-4">
-          <h1 className="text-5xl md:text-6xl font-extrabold text-white mb-6 drop-shadow-lg">{t.heroTitle}</h1>
-          <p className="text-xl md:text-2xl text-white mb-8 max-w-2xl mx-auto">{t.heroSubtitle}</p>
+          <motion.h1
+            className="text-5xl md:text-6xl font-extrabold text-white mb-6 drop-shadow-lg"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >{t.heroTitle}</motion.h1>
+          <motion.p
+            className="text-xl md:text-2xl text-white mb-8 max-w-2xl mx-auto"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+          >{t.heroSubtitle}</motion.p>
         </div>
-      </section>
+      </motion.section>
 
       {/* Mission Section */}
-      <section className="py-20 px-4 bg-white dark:bg-black">
+      <motion.section
+        className="py-20 px-4 bg-white dark:bg-black"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8 }}
+      >
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-black dark:text-white">{t.missionTitle}</h2>
@@ -411,11 +432,17 @@ function AboutUs() {
             </div>
           </div>
         </div>
-      </section>
+  </motion.section>
 
 
       {/* Personal Brand Story Section */}
-      <section className="py-20 bg-white dark:bg-black">
+      <motion.section
+        className="py-20 bg-white dark:bg-black"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8 }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Image Section */}
@@ -424,7 +451,7 @@ function AboutUs() {
                 <img
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80"
                   alt="Professional Freelancer"
-                  className="w-full h-96 object-cover"
+                  className="w-full h-90 object-cover"
                 />
               </div>
               {/* Floating Stats */}
@@ -442,30 +469,37 @@ function AboutUs() {
             <div className="lg:pl-12">
               <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6">
                 <span className="w-2 h-2 bg-blue-500 rounded-full mr-2 animate-pulse"></span>
-                <span className="text-blue-700 dark:text-blue-300 font-medium text-sm">My Story</span>
+                <span className="text-blue-700 dark:text-blue-300 font-medium text-sm">{language === 'en' ? 'My Story' : language === 'ar' ? 'قصتي' : 'הסיפור שלי'}</span>
               </div>
 
               <h2 className="text-4xl lg:text-5xl font-bold text-black dark:text-white mb-6">
-                Crafting Digital Excellence Through <span className="text-blue-600 dark:text-blue-400">Creative Code</span>
+                {language === 'en' ? 'Crafting Digital Excellence Through ' : language === 'ar' ? 'صياغة التميز الرقمي من خلال ' : 'יצירת מצוינות דיגיטלית באמצעות '}
+                <span className="text-blue-600 dark:text-blue-400">{language === 'en' ? 'Creative Code' : language === 'ar' ? 'كود إبداعي' : 'קוד יצירתי'}</span>
               </h2>
 
               <p className="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
-                I'm a passionate digital creator who bridges the gap between stunning design and robust technology.
-                With a background in both visual arts and computer science, I bring a unique perspective to every project.
+                {language === 'en'
+                  ? "I'm a passionate digital creator who bridges the gap between stunning design and robust technology. With a background in both visual arts and computer science, I bring a unique perspective to every project."
+                  : language === 'ar'
+                  ? "أنا مبدع رقمي شغوف يجمع بين التصميم الرائع والتكنولوجيا القوية. مع خلفية في الفنون البصرية وعلوم الكمبيوتر، أقدم منظورًا فريدًا لكل مشروع."
+                  : "אני יוצר דיגיטלי נלהב שמגשר בין עיצוב מרהיב לטכנולוגיה חזקה. עם רקע באמנות חזותית ומדעי המחשב, אני מביא נקודת מבט ייחודית לכל פרויקט."}
               </p>
 
               <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
-                My journey started in design studios, evolved through tech startups, and now thrives in the freelance world
-                where I help businesses transform their digital presence into compelling experiences.
+                {language === 'en'
+                  ? "My journey started in design studios, evolved through tech startups, and now thrives in the freelance world where I help businesses transform their digital presence into compelling experiences."
+                  : language === 'ar'
+                  ? "بدأت رحلتي في استوديوهات التصميم، وتطورت عبر الشركات الناشئة التقنية، والآن أزدهر في عالم العمل الحر حيث أساعد الشركات على تحويل حضورها الرقمي إلى تجارب جذابة."
+                  : "המסע שלי התחיל בסטודיואים לעיצוב, התפתח דרך סטארטאפים טכנולוגיים, וכעת משגשג בעולם הפרילנס בו אני עוזר לעסקים להפוך את הנוכחות הדיגיטלית שלהם לחוויות מרתקות."}
               </p>
 
               {/* Personal Values */}
               <div className="grid grid-cols-2 gap-4 mb-8">
                 {[
-                  { icon: "🎯", label: "Pixel Perfect", value: "Attention to detail" },
-                  { icon: "⚡", label: "Fast Delivery", value: "Quick turnaround" },
-                  { icon: "🛡️", label: "Reliable", value: "Consistent quality" },
-                  { icon: "💡", label: "Innovative", value: "Creative solutions" }
+                  { icon: "🎯", label: language === 'en' ? "Pixel Perfect" : language === 'ar' ? "دقة البكسل" : "פיקסל מושלם", value: language === 'en' ? "Attention to detail" : language === 'ar' ? "الاهتمام بالتفاصيل" : "תשומת לב לפרטים" },
+                  { icon: "⚡", label: language === 'en' ? "Fast Delivery" : language === 'ar' ? "تسليم سريع" : "אספקה מהירה", value: language === 'en' ? "Quick turnaround" : language === 'ar' ? "سرعة الإنجاز" : "מהירות ביצוע" },
+                  { icon: "🛡️", label: language === 'en' ? "Reliable" : language === 'ar' ? "موثوقية" : "אמינות", value: language === 'en' ? "Consistent quality" : language === 'ar' ? "جودة متسقة" : "איכות עקבית" },
+                  { icon: "💡", label: language === 'en' ? "Innovative" : language === 'ar' ? "ابتكار" : "חדשנות", value: language === 'en' ? "Creative solutions" : language === 'ar' ? "حلول إبداعية" : "פתרונות יצירתיים" }
                 ].map((item, index) => (
                   <div key={index} className="flex items-center space-x-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-2xl">
                     <div className="w-10 h-10 bg-blue-100 dark:bg-blue-800 rounded-2xl flex items-center justify-center text-lg">
@@ -483,21 +517,32 @@ function AboutUs() {
             </div>
           </div>
         </div>
-      </section>
+  </motion.section>
 
       {/* Expertise & Approach Section */}
-      <section className="py-20 bg-gray-50 dark:bg-gray-900">
+      <motion.section
+        className="py-20 bg-gray-50 dark:bg-gray-900"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8 }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 mb-6">
               <span className="w-2 h-2 bg-blue-500 rounded-full mr-2 animate-pulse"></span>
-              <span className="text-blue-700 dark:text-blue-300 font-medium text-sm">My Approach</span>
+              <span className="text-blue-700 dark:text-blue-300 font-medium text-sm">{language === 'en' ? 'My Approach' : language === 'ar' ? 'نهجي' : 'הגישה שלי'}</span>
             </div>
             <h2 className="text-4xl lg:text-5xl font-bold text-black dark:text-white mb-6">
-              How I <span className="text-blue-600 dark:text-blue-400">Create Value</span>
+              {language === 'en' ? 'How I ' : language === 'ar' ? 'كيف أُقدم ' : 'איך אני '}
+              <span className="text-blue-600 dark:text-blue-400">{language === 'en' ? 'Create Value' : language === 'ar' ? 'القيمة' : 'יוצר ערך'}</span>
             </h2>
             <p className="text-xl text-gray-600 dark:text-gray-300">
-              A unique blend of creative vision and technical expertise delivered through personalized collaboration
+              {language === 'en'
+                ? 'A unique blend of creative vision and technical expertise delivered through personalized collaboration'
+                : language === 'ar'
+                ? 'مزيج فريد من الرؤية الإبداعية والخبرة التقنية يتم تقديمه من خلال التعاون الشخصي'
+                : 'שילוב ייחודי של חזון יצירתי ומומחיות טכנית המועבר דרך שיתוף פעולה אישי'}
             </p>
           </div>
 
@@ -506,21 +551,36 @@ function AboutUs() {
             {[
               {
                 icon: "🧠",
-                title: "Strategic Thinking",
-                description: "Every project begins with understanding your business goals and target audience",
-                features: ["Business Analysis", "User Research", "Market Positioning", "Goal Mapping"]
+                title: language === 'en' ? "Strategic Thinking" : language === 'ar' ? "تفكير استراتيجي" : "חשיבה אסטרטגית",
+                description: language === 'en' ? "Every project begins with understanding your business goals and target audience" : language === 'ar' ? "كل مشروع يبدأ بفهم أهداف عملك والجمهور المستهدف" : "כל פרויקט מתחיל בהבנת מטרות העסק וקהל היעד שלך",
+                features:
+                  language === 'en'
+                    ? ["Business Analysis", "User Research", "Market Positioning", "Goal Mapping"]
+                    : language === 'ar'
+                    ? ["تحليل الأعمال", "بحث المستخدم", "تحديد موقع السوق", "تخطيط الأهداف"]
+                    : ["ניתוח עסקי", "מחקר משתמשים", "מיצוב שוק", "מיפוי מטרות"]
               },
               {
                 icon: "🎨",
-                title: "Creative Execution",
-                description: "Transforming ideas into visually stunning and highly functional digital experiences",
-                features: ["UI/UX Design", "Brand Identity", "Visual Design", "Interaction Design"]
+                title: language === 'en' ? "Creative Execution" : language === 'ar' ? "تنفيذ إبداعي" : "ביצוע יצירתי",
+                description: language === 'en' ? "Transforming ideas into visually stunning and highly functional digital experiences" : language === 'ar' ? "تحويل الأفكار إلى تجارب رقمية مذهلة وعملية للغاية" : "הפיכת רעיונות לחוויות דיגיטליות מרהיבות ופונקציונליות מאוד",
+                features:
+                  language === 'en'
+                    ? ["UI/UX Design", "Brand Identity", "Visual Design", "Interaction Design"]
+                    : language === 'ar'
+                    ? ["تصميم واجهة المستخدم", "هوية العلامة التجارية", "تصميم بصري", "تصميم التفاعل"]
+                    : ["עיצוב UI/UX", "זהות מותג", "עיצוב חזותי", "עיצוב אינטראקציה"]
               },
               {
                 icon: "⚙️",
-                title: "Technical Excellence",
-                description: "Building robust, scalable solutions with clean code and modern technologies",
-                features: ["Full-Stack Development", "Performance Optimization", "Security Best Practices", "SEO Implementation"]
+                title: language === 'en' ? "Technical Excellence" : language === 'ar' ? "تميز تقني" : "מצוינות טכנית",
+                description: language === 'en' ? "Building robust, scalable solutions with clean code and modern technologies" : language === 'ar' ? "بناء حلول قوية وقابلة للتوسع بكود نظيف وتقنيات حديثة" : "בניית פתרונות חזקים ומדרגים עם קוד נקי וטכנולוגיות מודרניות",
+                features:
+                  language === 'en'
+                    ? ["Full-Stack Development", "Performance Optimization", "Security Best Practices", "SEO Implementation"]
+                    : language === 'ar'
+                    ? ["تطوير شامل", "تحسين الأداء", "أفضل ممارسات الأمان", "تنفيذ تحسين محركات البحث"]
+                    : ["פיתוח פול-סטק", "אופטימיזציית ביצועים", "שיטות אבטחה מומלצות", "יישום SEO"]
               }
             ].map((approach, index) => (
               <div key={index} className="group relative bg-white dark:bg-gray-800 rounded-2xl p-8 border border-gray-200 dark:border-gray-700 hover:border-blue-500 transition-all duration-500 hover:shadow-xl">
@@ -555,10 +615,16 @@ function AboutUs() {
 
          
         </div>
-      </section>
+  </motion.section>
 
       {/* Personal Philosophy & Work Style Section */}
-      <section className="py-20 bg-white dark:bg-black">
+      <motion.section
+        className="py-20 bg-white dark:bg-black"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8 }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             {/* Work Style */}
@@ -652,14 +718,18 @@ function AboutUs() {
             </div>
           </div>
         </div>
-      </section>
+  </motion.section>
 
       
 
       {/* Creative Process Section */}
-      <section
+  <motion.section
         ref={processRef}
-        className={`py-20 px-4 transition-all duration-1000 ${processVisible ? 'opacity-100' : 'opacity-0'}`}
+  className={`py-20 px-4 transition-all duration-1000 ${processVisible ? 'opacity-100' : 'opacity-0'}`}
+  initial={{ opacity: 0, y: 40 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true, amount: 0.2 }}
+  transition={{ duration: 0.8 }}
       >
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
@@ -764,12 +834,16 @@ function AboutUs() {
             </motion.div>
           </div>
         </div>
-      </section>
+  </motion.section>
 
       {/* Skills Section */}
-      <section
+  <motion.section
         ref={skillsRef}
-        className={`py-20 px-4 bg-white dark:bg-black transition-opacity duration-1000 ${skillsVisible ? 'opacity-100' : 'opacity-0'}`}
+  className={`py-20 px-4 bg-white dark:bg-black transition-opacity duration-1000 ${skillsVisible ? 'opacity-100' : 'opacity-0'}`}
+  initial={{ opacity: 0, y: 40 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true, amount: 0.2 }}
+  transition={{ duration: 0.8 }}
       >
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
@@ -783,7 +857,7 @@ function AboutUs() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {skills.map((skill, index) => (
               <div key={index} className="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-200 dark:border-gray-700">
-                <div className="h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-5xl font-bold">
+                <div className="h-60 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-5xl font-bold">
                   {skill.image ? (
                     <img
                       src={skill.image}
@@ -803,11 +877,17 @@ function AboutUs() {
             ))}
           </div>
         </div>
-      </section>
+  </motion.section>
 
       
       {/* CTA Section */}
-      <section className="py-20 px-4 bg-blue-600 text-white">
+      <motion.section
+        className="py-20 px-4 bg-blue-600 text-white"
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8 }}
+      >
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">{t.ctaTitle}</h2>
           <p className="text-xl mb-8 max-w-2xl mx-auto">
@@ -820,7 +900,7 @@ function AboutUs() {
             {t.ctaButton}
           </button>
         </div>
-      </section>
+  </motion.section>
     </div>
   );
 }

@@ -17,13 +17,12 @@ const translations = {
     blog: "Blog",
     contact: "Contact",
     servicesTitle: "Services",
-    CorporateLaw: "Corporate Law",
-    Litigation: "Litigation",
-   IntellectualProperty: "Intellectual Property",
-   RealEstate: "Real Estate",
-    FamilyLaw: "Family Law",
-    Immigration: "Immigration",
-  
+   WebDeign: "Web Design",
+    UIDesign: "UI Design",
+   BrandStrategy: "Brand Strategy",
+   Ecommerce: "E-Commerce",
+   Content: "Content",
+   DigitalMarketing: "Digital Marketing",
     connect: "Connect with us",
     email: "Email: support@stackly.com",
     phone: "Phone: +1 (800) 123-4567",
@@ -149,12 +148,12 @@ const Footer = () => {
         <div className="flex-1 min-w-[200px] px-5">
           <h4 className="text-base font-medium mb-3 text-black dark:text-gray-300">{t.servicesTitle}</h4>
           <ul className="list-none p-0 m-0">
-            <li className="mb-2"><Link to="/corporate-law" className="text-black dark:text-white hover:text-[#2874f0] dark:hover:text-[#25be85] transition-colors no-underline">{t.CorporateLaw}</Link></li>
-            <li className="mb-2"><Link to="/litigation" className="text-black dark:text-white hover:text-[#2874f0] dark:hover:text-[#25be85] transition-colors no-underline">{t.Litigation}</Link></li>
-            <li className="mb-2"><Link to="/intellectual-property" className="text-black dark:text-white hover:text-[#2874f0] dark:hover:text-[#25be85] transition-colors no-underline">{t.IntellectualProperty}</Link></li>
-            <li className="mb-2"><Link to="/real-estate" className="text-black dark:text-white hover:text-[#2874f0] dark:hover:text-[#25be85] transition-colors no-underline">{t.RealEstate}</Link></li>
-            <li className="mb-2"><Link to="/family-law" className="text-black dark:text-white hover:text-[#2874f0] dark:hover:text-[#25be85] transition-colors no-underline">{t.FamilyLaw}</Link></li>
-            <li className="mb-2"><Link to="/immigration" className="text-black dark:text-white hover:text-[#2874f0] dark:hover:text-[#25be85] transition-colors no-underline">{t.Immigration}</Link></li>
+            <li className="mb-2"><Link to="/web-design" className="text-black dark:text-white hover:text-[#2874f0] dark:hover:text-[#25be85] transition-colors no-underline">{t.WebDesign}</Link></li>
+            <li className="mb-2"><Link to="/ui-design" className="text-black dark:text-white hover:text-[#2874f0] dark:hover:text-[#25be85] transition-colors no-underline">{t.UIDesign}</Link></li>
+            <li className="mb-2"><Link to="/brand-strategy" className="text-black dark:text-white hover:text-[#2874f0] dark:hover:text-[#25be85] transition-colors no-underline">{t.BrandStrategy}</Link></li>
+            <li className="mb-2"><Link to="/ecommerce" className="text-black dark:text-white hover:text-[#2874f0] dark:hover:text-[#25be85] transition-colors no-underline">{t.Ecommerce}</Link></li>
+            <li className="mb-2"><Link to="/content" className="text-black dark:text-white hover:text-[#2874f0] dark:hover:text-[#25be85] transition-colors no-underline">{t.Content}</Link></li>
+            <li className="mb-2"><Link to="/digital-marketing" className="text-black dark:text-white hover:text-[#2874f0] dark:hover:text-[#25be85] transition-colors no-underline">{t.DigitalMarketing}</Link></li>
           </ul>
         </div>
         {/* Social & Contact */}

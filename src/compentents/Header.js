@@ -153,9 +153,9 @@ const Header = ({ toggleTheme, isDark }) => {
         "/ui-design",
         "/brand-strategy",
         "/e-commerce",
-        "/family-law",
+        "/content",
         "/enterprise-management",
-        "/immigration",
+        "/digital-marketing",
         "/services"
       ].includes(location.pathname)
     )
@@ -279,8 +279,8 @@ const Header = ({ toggleTheme, isDark }) => {
                 { to: "/ui-design", label: "UI Design" },
                 { to: "/brand-strategy", label: "Brand Strategy" },
                 { to: "/e-commerce", label: "E-Commerce" },
-                { to: "/family-law", label: "Family Law" },
-                { to: "/immigration", label: "Immigration" },
+                { to: "/content", label: "Content" },
+                { to: "/digital-marketing", label: "Digital Marketing" },
                 { to: "/services", label: "Services" }
               ].map((item) => (
                 <Link

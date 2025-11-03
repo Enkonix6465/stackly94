@@ -8,8 +8,8 @@ import AboutUs from "./pages/AboutUs";
 import Services from "./pages/Services";
 import Blog from "./pages/Blog";
 import WebDesignPage from "./pages/WebDesignPage";
-import Immigration from "./pages/Immigration";
-import FamilyLaw from "./pages/Content";
+import DigitalMarketing from "./pages/DigitalMarketing";
+import Content from "./pages/Content";
 import UIDesign from "./pages/UIDesign";
 import Ecommerce from "./pages/Ecommerce";
 import BrandStrategy from "./pages/BrandStrategy";
@@ -58,11 +58,12 @@ function App() {
           <Route path="/about" element={<AboutUs />} />
           <Route path="/services" element={<Services />} />
           <Route path="/web-design" element={<WebDesignPage />} />
-          <Route path="/family-law" element={<FamilyLaw />} />
-          <Route path="/immigration" element={<Immigration />} />
+          <Route path="/content" element={<Content />} />
+          
           <Route path="/ui-design" element={<UIDesign />} />
           <Route path="/e-commerce" element={<Ecommerce />} />
           <Route path="/brand-strategy" element={<BrandStrategy />} />
+          <Route path="/digital-marketing" element={<DigitalMarketing />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog1" element={<Blog1 />} />
           <Route path="/blog2" element={<Blog2 />} />

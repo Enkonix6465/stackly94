@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-
+import video from "../images/service-2.mp4";
+import image from "../images/ser3.jpg";
 // Animation variants
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -60,12 +61,17 @@ const BrandStrategyPage = () => {
     <div className="w-full min-h-screen bg-white dark:bg-black">
       {/* Section 1: Hero with Background Image for Brand Strategy */}
       <section className="relative w-screen h-screen m-0 p-0 overflow-hidden">
-        <img
-          src="/images/brand-hero.jpg"
-          alt="Brand Strategy Hero"
+        <video
           className="absolute inset-0 w-full h-full object-cover z-0"
-          style={{ filter: 'brightness(0.7)' }}
-        />
+          autoPlay
+          loop
+          muted
+          playsInline
+        >
+          <source src={video} type="video/mp4" />
+          {/* Fallback image if video doesn't load */}
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-900 to-black"></div>
+        </video>
         <motion.div
           className="absolute inset-0 bg-gradient-to-r from-black/80 via-blue-900/40 to-black/80 z-10"
           initial={{ opacity: 0 }}
@@ -89,27 +95,23 @@ const BrandStrategyPage = () => {
             variants={containerVariants}
             className="max-w-6xl"
           >
-            <motion.div
-              variants={itemVariants}
-              className="inline-flex items-center px-6 py-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-8"
-            >
-              <span className="w-3 h-3 bg-blue-500 rounded-full mr-3 animate-pulse"></span>
-              <span className="text-white font-medium text-lg">Brand Strategy</span>
-            </motion.div>
+            
             <motion.h1
               variants={itemVariants}
-              className="text-6xl md:text-8xl font-extrabold text-white mb-6 leading-tight"
+              className="text-4xl md:text-8xl font-extrabold text-white mb-6 leading-tight"
             >
-              Build a
-              <motion.span
-                className="block bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent"
-                animate={{ backgroundPosition: ['0%', '100%', '0%'] }}
-                transition={{ duration: 3, repeat: Infinity, repeatType: "reverse" }}
-                style={{ backgroundSize: '200% 200%' }}
-              >
-                Memorable Brand
-              </motion.span>
-              That Stands Out
+              <span>
+                Build a
+                <motion.span
+                  className="bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent"
+                  animate={{ backgroundPosition: ['0%', '100%', '0%'] }}
+                  transition={{ duration: 3, repeat: Infinity, repeatType: "reverse" }}
+                  style={{ backgroundSize: '200% 200%' }}
+                >
+                  Memorable Brand
+                </motion.span>
+                That Stands Out
+              </span>
             </motion.h1>
             <motion.p
               variants={itemVariants}
@@ -121,22 +123,7 @@ const BrandStrategyPage = () => {
               variants={itemVariants}
               className="flex flex-wrap gap-6 justify-center"
             >
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-10 py-4 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-all duration-300 font-bold text-lg shadow-2xl shadow-blue-600/30"
-                onClick={() => navigate("/contact")}
-              >
-                Start Your Brand Project
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-10 py-4 border-2 border-white text-white rounded-xl hover:bg-white/10 transition-all duration-300 font-bold text-lg backdrop-blur-sm"
-                onClick={() => document.getElementById('services').scrollIntoView({ behavior: 'smooth' })}
-              >
-                View Our Work
-              </motion.button>
+              
             </motion.div>
           </motion.div>
         </div>
@@ -145,16 +132,7 @@ const BrandStrategyPage = () => {
           animate={{ y: [0, 15, 0] }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          <div className="flex flex-col items-center">
-            <span className="text-white text-sm mb-2">Scroll to Explore</span>
-            <div className="w-6 h-10 border-2 border-white rounded-full flex justify-center">
-              <motion.div
-                className="w-1 h-3 bg-white rounded-full mt-2"
-                animate={{ y: [0, 16, 0] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-            </div>
-          </div>
+         
         </motion.div>
       </section>
       {/* Section: Image Left, Content Right for Brand Strategy */}
@@ -163,7 +141,7 @@ const BrandStrategyPage = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="w-full flex justify-center">
               <img
-                src="/images/brand-showcase.jpg"
+                src={image}
                 alt="Brand Strategy Showcase"
                 className="rounded-3xl shadow-2xl w-full max-w-md object-cover border-4 border-blue-100 dark:border-blue-900"
                 style={{ minHeight: '320px', background: '#e0e7ff' }}
@@ -201,12 +179,7 @@ const BrandStrategyPage = () => {
                 >
                   Get Started
                 </button>
-                <button
-                  className="px-8 py-3 border-2 border-blue-600 text-blue-600 rounded-xl font-bold hover:bg-blue-50 transition-all duration-300"
-                  onClick={() => navigate('/portfolio')}
-                >
-                  See Portfolio
-                </button>
+                
               </div>
             </div>
           </div>
@@ -351,18 +324,18 @@ const BrandStrategyPage = () => {
             </motion.div>
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 mb-16">
               {[ // Brand tools
-                { name: "Figma", icon: "🎯", color: "bg-purple-100 dark:bg-purple-900/30" },
-                { name: "Adobe Illustrator", icon: "🖌️", color: "bg-pink-100 dark:bg-pink-900/30" },
+                { name: "Figma", icon: "🎯", color: "bg-blue-100 dark:bg-blue-900/30" },
+                { name: "Adobe Illustrator", icon: "🖌️", color: "bg-blue-100 dark:bg-blue-900/30" },
                 { name: "Canva", icon: "🖼️", color: "bg-blue-100 dark:bg-blue-900/30" },
-                { name: "Miro", icon: "🧩", color: "bg-green-100 dark:bg-green-900/30" },
-                { name: "Notion", icon: "📝", color: "bg-gray-100 dark:bg-gray-900/30" },
-                { name: "Google Fonts", icon: "🔤", color: "bg-orange-100 dark:bg-orange-900/30" },
+                { name: "Miro", icon: "🧩", color: "bg-blue-100 dark:bg-blue-900/30" },
+                { name: "Notion", icon: "📝", color: "bg-white dark:bg-black" },
+                { name: "Google Fonts", icon: "🔤", color: "bg-blue-100 dark:bg-blue-900/30" },
                 { name: "Behance", icon: "🅱️", color: "bg-blue-100 dark:bg-blue-900/30" },
-                { name: "Pinterest", icon: "📌", color: "bg-red-100 dark:bg-red-900/30" },
-                { name: "Mailchimp", icon: "🐵", color: "bg-yellow-100 dark:bg-yellow-900/30" },
-                { name: "Buffer", icon: "📊", color: "bg-cyan-100 dark:bg-cyan-900/30" },
-                { name: "Google Analytics", icon: "📈", color: "bg-green-100 dark:bg-green-900/30" },
-                { name: "Slack", icon: "💬", color: "bg-purple-100 dark:bg-purple-900/30" }
+                { name: "Pinterest", icon: "📌", color: "bg-blue-100 dark:bg-blue-900/30" },
+                { name: "Mailchimp", icon: "🐵", color: "bg-blue-100 dark:bg-blue-900/30" },
+                { name: "Buffer", icon: "📊", color: "bg-blue-100 dark:bg-blue-900/30" },
+                { name: "Google Analytics", icon: "📈", color: "bg-blue-100 dark:bg-blue-900/30" },
+                { name: "Slack", icon: "💬", color: "bg-blue-100 dark:bg-blue-900/30" }
               ].map((tool, index) => (
                 <motion.div
                   key={index}
@@ -566,14 +539,7 @@ const BrandStrategyPage = () => {
                 >
                   Start Your Brand Project
                 </motion.button>
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-12 py-4 border-2 border-white text-white hover:bg-white/10 font-bold rounded-xl transition-all duration-300 text-lg backdrop-blur-sm"
-                  onClick={() => navigate("/portfolio")}
-                >
-                  View Portfolio
-                </motion.button>
+                
               </motion.div>
               <motion.div
                 variants={itemVariants}

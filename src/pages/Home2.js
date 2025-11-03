@@ -1,72 +1,56 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import videohero from "../images/home2-law.mp4";
+import videohero from "../images/service-2.mp4";
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
 
-const features = [
-  {
-    icon: "🚀",
-    title: "Rapid Execution",
-    description: "Quick turnaround without compromising quality. Agile methodology for fast, iterative results.",
-  },
-  {
-    icon: "🎨",
-    title: "Pixel Perfect",
-    description: "Meticulous attention to detail ensuring every pixel aligns with your brand vision.",
-  },
-  {
-    icon: "⚡",
-    title: "Performance First",
-    description: "Lightning-fast solutions optimized for speed, SEO, and user experience.",
-  },
-  {
-    icon: "🛡️",
-    title: "Future Proof",
-    description: "Scalable architecture and clean code that grows with your business needs.",
-  },
-  {
-    icon: "📱",
-    title: "Responsive Design",
-    description: "Flawless experience across all devices, from mobile to desktop.",
-  },
-  {
-    icon: "🔧",
-    title: "Ongoing Support",
-    description: "Continuous maintenance and updates to keep your project running smoothly.",
-  }
-];
+const featuresData = {
+  en: [
+    { icon: "🚀", title: "Rapid Execution", description: "Quick turnaround without compromising quality. Agile methodology for fast, iterative results." },
+    { icon: "🎨", title: "Pixel Perfect", description: "Meticulous attention to detail ensuring every pixel aligns with your brand vision." },
+    { icon: "⚡", title: "Performance First", description: "Lightning-fast solutions optimized for speed, SEO, and user experience." },
+    { icon: "🛡️", title: "Future Proof", description: "Scalable architecture and clean code that grows with your business needs." },
+    { icon: "📱", title: "Responsive Design", description: "Flawless experience across all devices, from mobile to desktop." },
+    { icon: "🔧", title: "Ongoing Support", description: "Continuous maintenance and updates to keep your project running smoothly." }
+  ],
+  ar: [
+    { icon: "🚀", title: "تنفيذ سريع", description: "إنجاز سريع دون المساس بالجودة. منهجية أجايل لنتائج سريعة ومتكررة." },
+    { icon: "🎨", title: "دقة التصميم", description: "اهتمام دقيق بالتفاصيل لضمان توافق كل عنصر مع رؤية علامتك التجارية." },
+    { icon: "⚡", title: "الأداء أولاً", description: "حلول سريعة ومحسنة للسرعة وتحسين محركات البحث وتجربة المستخدم." },
+    { icon: "🛡️", title: "جاهزية للمستقبل", description: "هندسة قابلة للتوسع وكود نظيف ينمو مع احتياجات عملك." },
+    { icon: "📱", title: "تصميم متجاوب", description: "تجربة سلسة عبر جميع الأجهزة من الجوال إلى سطح المكتب." },
+    { icon: "🔧", title: "دعم مستمر", description: "صيانة وتحديثات مستمرة لضمان تشغيل مشروعك بسلاسة." }
+  ],
+  he: [
+    { icon: "🚀", title: "ביצוע מהיר", description: "השלמה מהירה ללא פשרות באיכות. מתודולוגיה אג'ילית לתוצאות מהירות וחוזרות." },
+    { icon: "🎨", title: "דיוק פיקסלים", description: "תשומת לב קפדנית לפרטים כדי שכל פיקסל יתאים לחזון המותג שלך." },
+    { icon: "⚡", title: "ביצועים תחילה", description: "פתרונות מהירים ומותאמים למהירות, SEO וחוויית משתמש." },
+    { icon: "🛡️", title: "מוכן לעתיד", description: "ארכיטקטורה מדרגת וקוד נקי שגדל עם צרכי העסק שלך." },
+    { icon: "📱", title: "עיצוב רספונסיבי", description: "חוויית משתמש מושלמת בכל המכשירים, ממובייל ועד דסקטופ." },
+    { icon: "🔧", title: "תמיכה מתמשכת", description: "תחזוקה ועדכונים שוטפים לשמירה על פעילות תקינה של הפרויקט שלך." }
+  ]
+};
 
-const steps = [
-  {
-    phase: "01",
-    title: "Discovery & Strategy",
-    description: "We dive deep into your business goals, target audience, and project requirements to create a solid foundation.",
-    activities: ["Requirement Analysis", "Market Research", "Project Planning"],
-    icon: "🔍"
-  },
-  {
-    phase: "02",
-    title: "Design & Prototyping",
-    description: "Transforming ideas into visual concepts with wireframes, mockups, and interactive prototypes.",
-    activities: ["Wireframing", "UI Design", "Prototype Testing"],
-    icon: "🎨"
-  },
-  {
-    phase: "03",
-    title: "Development & Implementation",
-    description: "Bringing designs to life with clean, efficient code and robust technical solutions.",
-    activities: ["Frontend Development", "Backend Integration", "Quality Assurance"],
-    icon: "⚡"
-  },
-  {
-    phase: "04",
-    title: "Launch & Growth",
-    description: "Deploying your project and implementing strategies for continuous improvement and growth.",
-    activities: ["Deployment", "Performance Monitoring", "Optimization"],
-    icon: "🚀"
-  }
-];
+const stepsData = {
+  en: [
+    { phase: "01", title: "Discovery & Strategy", description: "We dive deep into your business goals, target audience, and project requirements to create a solid foundation.", activities: ["Requirement Analysis", "Market Research", "Project Planning"], icon: "🔍" },
+    { phase: "02", title: "Design & Prototyping", description: "Transforming ideas into visual concepts with wireframes, mockups, and interactive prototypes.", activities: ["Wireframing", "UI Design", "Prototype Testing"], icon: "🎨" },
+    { phase: "03", title: "Development & Implementation", description: "Bringing designs to life with clean, efficient code and robust technical solutions.", activities: ["Frontend Development", "Backend Integration", "Quality Assurance"], icon: "⚡" },
+    { phase: "04", title: "Launch & Growth", description: "Deploying your project and implementing strategies for continuous improvement and growth.", activities: ["Deployment", "Performance Monitoring", "Optimization"], icon: "🚀" }
+  ],
+  ar: [
+    { phase: "01", title: "الاكتشاف والاستراتيجية", description: "نغوص في أهداف عملك والجمهور المستهدف ومتطلبات المشروع لإنشاء أساس قوي.", activities: ["تحليل المتطلبات", "بحث السوق", "تخطيط المشروع"], icon: "🔍" },
+    { phase: "02", title: "التصميم والنمذجة الأولية", description: "تحويل الأفكار إلى مفاهيم بصرية باستخدام التصاميم التخطيطية والنماذج التفاعلية.", activities: ["تصميم تخطيطي", "تصميم واجهة المستخدم", "اختبار النموذج الأولي"], icon: "🎨" },
+    { phase: "03", title: "التطوير والتنفيذ", description: "تحويل التصاميم إلى واقع بكود نظيف وحلول تقنية قوية.", activities: ["تطوير الواجهة الأمامية", "تكامل الخلفية", "ضمان الجودة"], icon: "⚡" },
+    { phase: "04", title: "الإطلاق والنمو", description: "نشر المشروع وتطبيق استراتيجيات التحسين المستمر والنمو.", activities: ["النشر", "مراقبة الأداء", "التحسين"], icon: "🚀" }
+  ],
+  he: [
+    { phase: "01", title: "גילוי ואסטרטגיה", description: "נכנסים לעומק המטרות העסקיות, קהל היעד ודרישות הפרויקט כדי ליצור בסיס מוצק.", activities: ["ניתוח דרישות", "מחקר שוק", "תכנון פרויקט"], icon: "🔍" },
+    { phase: "02", title: "עיצוב ואבטיפוס", description: "הפיכת רעיונות לקונספטים חזותיים עם סקיצות, דגמים אינטראקטיביים ואבטיפוס.", activities: ["סקיצות", "עיצוב ממשק משתמש", "בדיקות אבטיפוס"], icon: "🎨" },
+    { phase: "03", title: "פיתוח ויישום", description: "הפיכת עיצובים למציאות עם קוד נקי ופתרונות טכנולוגיים חזקים.", activities: ["פיתוח צד לקוח", "אינטגרציית צד שרת", "בדיקות איכות"], icon: "⚡" },
+    { phase: "04", title: "השקה וצמיחה", description: "העלאת הפרויקט לאוויר ויישום אסטרטגיות לשיפור וצמיחה מתמשכים.", activities: ["השקה", "מעקב ביצועים", "אופטימיזציה"], icon: "🚀" }
+  ]
+};
 
 const technologies = {
   "Frontend": [
@@ -170,7 +154,7 @@ const Home2 = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((feature, index) => (
+            {featuresData[language].map((feature, index) => (
               <div
                 key={index}
                 className="group relative bg-white dark:bg-gray-900 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 hover:border-blue-500 transition-all duration-500 hover:shadow-xl"
@@ -217,7 +201,7 @@ const Home2 = () => {
             <div className="absolute left-6 lg:left-1/2 top-0 bottom-0 w-0.5 bg-blue-500/50 transform lg:-translate-x-1/2"></div>
 
             <div className="space-y-12 lg:space-y-24">
-              {steps.map((step, index) => (
+              {stepsData[language].map((step, index) => (
                 <div
                   key={index}
                   className={`relative flex flex-col lg:flex-row items-start gap-8 group ${index % 2 === 0 ? 'lg:flex-row-reverse' : ''}`}
@@ -353,55 +337,58 @@ const Home2 = () => {
       <section className="py-20 bg-gray-900 text-white">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">Ways to Support Your Business</h2>
+            <h2 className="text-4xl font-bold mb-4">{language === 'en' ? 'Ways to Support Your Business' : language === 'ar' ? 'طرق دعم عملك' : 'דרכים לתמוך בעסק שלך'}</h2>
             <p className="text-gray-300 max-w-2xl mx-auto">
-              My freelance and portfolio services combine industry knowledge, cutting-edge technology, and innovation to guide you toward a brighter and greater future.
+              {language === 'en' ? 'My freelance and portfolio services combine industry knowledge, cutting-edge technology, and innovation to guide you toward a brighter and greater future.' : language === 'ar' ? 'تجمع خدماتي المستقلة وخدمات البورتفوليو بين المعرفة الصناعية والتكنولوجيا الحديثة والابتكار لتوجيهك نحو مستقبل أكثر إشراقًا وعظمة.' : 'שירותי הפרילנס והפורטפוליו שלי משלבים ידע תעשייתי, טכנולוגיה מתקדמת וחדשנות כדי להוביל אותך לעתיד טוב ומוצלח יותר.'}
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+            {/* Web Strategy & Planning */}
             <div className="bg-gray-800 rounded-2xl p-8 shadow-lg flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mb-4 text-2xl text-white">💡</div>
-                <h3 className="text-xl font-bold mb-2 text-white">Web Strategy & Planning</h3>
-                <p className="text-gray-300 mb-4">Expert guidance to develop a comprehensive web strategy tailored to your business goals.</p>
+                <h3 className="text-xl font-bold mb-2 text-white">{language === 'en' ? 'Web Strategy & Planning' : language === 'ar' ? 'استراتيجية وتخطيط الويب' : 'אסטרטגיית ותכנון אתרים'}</h3>
+                <p className="text-gray-300 mb-4">{language === 'en' ? 'Expert guidance to develop a comprehensive web strategy tailored to your business goals.' : language === 'ar' ? 'إرشاد خبير لتطوير استراتيجية ويب شاملة مصممة لأهداف عملك.' : 'הכוונה מקצועית לפיתוח אסטרטגיית אתרים מקיפה המותאמת למטרות העסק שלך.'}</p>
                 <ul className="list-disc pl-6 text-gray-400 mb-2">
-                  <li>In-depth analysis of your business objectives and market position.</li>
-                  <li>Development of actionable roadmaps for online growth.</li>
-                  <li>Consultation on digital trends and best practices.</li>
+                  <li>{language === 'en' ? 'In-depth analysis of your business objectives and market position.' : language === 'ar' ? 'تحليل متعمق لأهداف عملك وموقعك في السوق.' : 'ניתוח מעמיק של מטרות העסק שלך ומעמדו בשוק.'}</li>
+                  <li>{language === 'en' ? 'Development of actionable roadmaps for online growth.' : language === 'ar' ? 'تطوير خرائط طريق قابلة للتنفيذ للنمو عبر الإنترنت.' : 'פיתוח מפת דרכים מעשית לצמיחה אונליין.'}</li>
+                  <li>{language === 'en' ? 'Consultation on digital trends and best practices.' : language === 'ar' ? 'استشارة حول الاتجاهات الرقمية وأفضل الممارسات.' : 'ייעוץ על מגמות דיגיטליות ושיטות עבודה מומלצות.'}</li>
                 </ul>
               </div>
             </div>
+            {/* UI/UX Design */}
             <div className="bg-blue-600 rounded-2xl p-8 shadow-lg flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4 text-2xl text-blue-600">🎨</div>
-                <h3 className="text-xl font-bold mb-2 text-white">UI/UX Design</h3>
-                <p className="text-white mb-4">Creating intuitive, engaging user experiences that drive results.</p>
+                <h3 className="text-xl font-bold mb-2 text-white">{language === 'en' ? 'UI/UX Design' : language === 'ar' ? 'تصميم واجهات المستخدم وتجربة المستخدم' : 'עיצוב UI/UX'}</h3>
+                <p className="text-white mb-4">{language === 'en' ? 'Creating intuitive, engaging user experiences that drive results.' : language === 'ar' ? 'إنشاء تجارب مستخدم بديهية وجذابة تحقق النتائج.' : 'יצירת חוויות משתמש אינטואיטיביות ומרתקות שמביאות תוצאות.'}</p>
                 <ul className="list-disc pl-6 text-blue-100 mb-2">
-                  <li>Wireframing and prototyping for clear design direction.</li>
-                  <li>User research and usability testing for optimal results.</li>
-                  <li>Design systems for consistent branding and scalability.</li>
+                  <li>{language === 'en' ? 'Wireframing and prototyping for clear design direction.' : language === 'ar' ? 'تصميم تخطيطي ونمذجة أولية لتوجيه تصميم واضح.' : 'סקיצות ואבטיפוס לכיוון עיצוב ברור.'}</li>
+                  <li>{language === 'en' ? 'User research and usability testing for optimal results.' : language === 'ar' ? 'بحث المستخدم واختبار قابلية الاستخدام لتحقيق أفضل النتائج.' : 'מחקר משתמשים ובדיקות שמישות לתוצאות מיטביות.'}</li>
+                  <li>{language === 'en' ? 'Design systems for consistent branding and scalability.' : language === 'ar' ? 'أنظمة تصميم لضمان اتساق العلامة التجارية وقابلية التوسع.' : 'מערכות עיצוב למיתוג עקבי וליכולת מדרוג.'}</li>
                 </ul>
               </div>
             </div>
-            {/* Brand Development Card - set same color as UI/UX Design */}
+            {/* Brand Development */}
             <div className="bg-blue-600 rounded-2xl shadow-lg p-8 text-white">
-              <h3 className="text-xl font-semibold mb-4">Brand Development</h3>
-              <p className="mb-4">Building strong, memorable brands with effective visual identity and messaging.</p>
+              <h3 className="text-xl font-semibold mb-4">{language === 'en' ? 'Brand Development' : language === 'ar' ? 'تطوير العلامة التجارية' : 'פיתוח מותג'}</h3>
+              <p className="mb-4">{language === 'en' ? 'Building strong, memorable brands with effective visual identity and messaging.' : language === 'ar' ? 'بناء علامات تجارية قوية ولا تُنسى بهوية بصرية ورسائل فعالة.' : 'בניית מותגים חזקים ובלתי נשכחים עם זהות חזותית ומסרים אפקטיביים.'}</p>
               <ul className="list-disc list-inside mb-2">
-                <li>Logo and identity design for unique brand presence.</li>
-                <li>Content strategy and messaging for audience engagement.</li>
-                <li>Brand guidelines for consistency across platforms.</li>
+                <li>{language === 'en' ? 'Logo and identity design for unique brand presence.' : language === 'ar' ? 'تصميم الشعار والهوية لوجود علامة تجارية فريدة.' : 'עיצוב לוגו וזהות לנוכחות מותג ייחודית.'}</li>
+                <li>{language === 'en' ? 'Content strategy and messaging for audience engagement.' : language === 'ar' ? 'استراتيجية المحتوى والرسائل لجذب الجمهور.' : 'אסטרטגיית תוכן ומסרים למעורבות קהל.'}</li>
+                <li>{language === 'en' ? 'Brand guidelines for consistency across platforms.' : language === 'ar' ? 'إرشادات العلامة التجارية لضمان الاتساق عبر المنصات.' : 'הנחיות מותג לעקביות בכל הפלטפורמות.'}</li>
               </ul>
             </div>
+            {/* Custom Web Development */}
             <div className="bg-gray-800 rounded-2xl p-8 shadow-lg flex flex-col justify-between">
               <div>
                 <div className="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mb-4 text-2xl text-white">🛠️</div>
-                <h3 className="text-xl font-bold mb-2 text-white">Custom Web Development</h3>
-                <p className="text-gray-300 mb-4">Fast, scalable, and secure web solutions using the latest technologies.</p>
+                <h3 className="text-xl font-bold mb-2 text-white">{language === 'en' ? 'Custom Web Development' : language === 'ar' ? 'تطوير مواقع مخصص' : 'פיתוח אתרים מותאם אישית'}</h3>
+                <p className="text-gray-300 mb-4">{language === 'en' ? 'Fast, scalable, and secure web solutions using the latest technologies.' : language === 'ar' ? 'حلول ويب سريعة وقابلة للتوسع وآمنة باستخدام أحدث التقنيات.' : 'פתרונות אתרים מהירים, מדרגים ובטוחים באמצעות הטכנולוגיות החדשות ביותר.'}</p>
                 <ul className="list-disc pl-6 text-gray-400 mb-2">
-                  <li>Full-stack development for robust, scalable sites.</li>
-                  <li>API integration and automation for business efficiency.</li>
-                  <li>Ongoing support and maintenance for peace of mind.</li>
+                  <li>{language === 'en' ? 'Full-stack development for robust, scalable sites.' : language === 'ar' ? 'تطوير متكامل لمواقع قوية وقابلة للتوسع.' : 'פיתוח מלא לאתרים חזקים ומדרגים.'}</li>
+                  <li>{language === 'en' ? 'API integration and automation for business efficiency.' : language === 'ar' ? 'تكامل API وأتمتة لزيادة كفاءة الأعمال.' : 'אינטגרציית API ואוטומציה ליעילות עסקית.'}</li>
+                  <li>{language === 'en' ? 'Ongoing support and maintenance for peace of mind.' : language === 'ar' ? 'دعم وصيانة مستمرة لراحة البال.' : 'תמיכה ותחזוקה שוטפת לשקט נפשי.'}</li>
                 </ul>
               </div>
             </div>
